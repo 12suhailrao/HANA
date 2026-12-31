@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Mi Amor ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Georgia, serif;
+  background: #100d20;
+  color: white;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  color: #f9d5e5;
+  animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .2; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1.2); }
+}
+
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 35px 22px;
+  position: relative;
+  z-index: 1;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  animation: appear .8s ease;
+}
+
+.page.active {
+  display: flex;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  font-size: 34px;
+  color: #ffd6e8;
+  margin-bottom: 20px;
+}
+
+h2 {
+  font-size: 26px;
+  color: #ffd6e8;
+  margin-bottom: 20px;
+}
+
+p {
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.9;
+  color: #eee4f2;
+  max-width: 480px;
+}
+
+.small {
+  font-size: 13px;
+  color: #d4bddb;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+button {
+  border: 1px solid #e9a9c9;
+  background: linear-gradient(135deg, #a64c79, #6e386c);
+  color: white;
+  padding: 14px 30px;
+  border-radius: 30px;
+  font-size: 15px;
+  cursor: pointer;
+  margin-top: 30px;
+  box-shadow: 0 5px 25px #a64c7944;
+  transition: .3s;
+}
+
+button:active {
+  transform: scale(.95);
+}
+
+button:hover {
+  box-shadow: 0 5px 30px #e9a9c9aa;
+}
+
+.envelope {
+  width: 230px;
+  height: 155px;
+  background: #bd7097;
+  position: relative;
+  margin: 35px auto;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 10px 40px #0008;
+  transition: .5s;
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-left: 115px solid transparent;
+  border-right: 115px solid transparent;
+  border-top: 90px solid #e8a6c3;
+  transform-origin: top;
+  transition: .6s;
+  z-index: 2;
+}
+
+.envelope.open::before {
+  transform: rotateX(180deg);
+}
+
+.envelope::after {
+  content: "❤️";
+  position: absolute;
+  left: 50%;
+  top: 55%;
+  transform: translate(-50%, -50%);
+  font-size: 30px;
+  z-index: 3;
+}
+
+.envelope-label {
+  margin-top: 15px;
+  color: #f8cce0;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.photo {
+  width: 230px;
+  height: 270px;
+  object-fit: cover;
+  border: 7px solid #fff1f5;
+  border-radius: 5px;
+  box-shadow: 0 10px 40px #0008;
+  transform: rotate(-3deg);
+  margin: 15px 0 30px;
+}
+
+.qualities {
+  display: grid;
+  gap: 13px;
+  width: 100%;
+  max-width: 400px;
+  margin-top: 15px;
+}
+
+.quality {
+  padding: 16px;
+  background: #ffffff12;
+  border: 1px solid #e9a9c944;
+  border-radius: 15px;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  color: #f9e7f0;
+  backdrop-filter: blur(8px);
+}
+
+.quality span {
+  font-size: 24px;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.letter {
+  background: #fff1e9;
+  color: #633d54;
+  padding: 28px 23px;
+  border-radius: 5px;
+  max-width: 440px;
+  width: 100%;
+  box-shadow: 0 10px 40px #0007;
+  transform: rotate(-1deg);
+}
+
+.letter p {
+  color: #633d54;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.letter h2 {
+  color: #a34c77;
+}
+
+.signature {
+  color: #a34c77;
+  font-style: italic;
+  margin-top: 20px;
+  font-size: 19px;
+}
+
+.progress {
+  position: fixed;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 9px;
+  z-index: 5;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffffff44;
+}
+
+.dot.active {
+  background: #f8b6d2;
+  box-shadow: 0 0 10px #f8b6d2;
+}
+
+.final-heart {
+  font-size: 55px;
+  animation: heartbeat 1.2s infinite;
+  margin: 20px;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+@media(max-width: 380px) {
+  h1 { font-size: 29px; }
+  p { font-size: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<!-- OPENING PAGE -->
+<section class="page active" id="page0">
+
+  <div class="small">A LITTLE NEW YEAR SURPRISE</div>
+
+  <h1>For My Mi Amor ❤️</h1>
+
+  <p>
+    Before the new year begins, there's
+    something little I'd like you to open.
+    Something made just for you.
+  </p>
+
+  <div class="envelope" id="envelope"
+       onclick="openEnvelope()"></div>
+
+  <div class="envelope-label">
+    TAP THE ENVELOPE TO OPEN
+  </div>
+
+  <button id="startBtn" onclick="nextPage()" hidden>
+    Open Your Surprise ✨
+  </button>
+
+</section>
+
+
+<!-- PAGE 1: HER BEAUTY -->
+<section class="page" id="page1">
+
+  <div class="small">01 — A LITTLE APPRECIATION</div>
+
+  <h1>The Beautiful Hana 🌷</h1>
+
+  <img src="hana.jpg" class="photo"
+       alt="Hana's beautiful photograph">
+
+  <p>
+    You know, Hana, there's something really
+    lovely about you. It's not just your smile
+    or the way you look. It's the little things
+    about you that make you memorable.
+
+    <br><br>
+
+    You have this beautiful way of making
+    ordinary conversations feel special.
+    And honestly, I think that's something
+    not everyone has.
+
+    <br><br>
+
+    Never forget how beautiful you are,
+    both inside and out.
+  </p>
+
+  <button onclick="nextPage()">There's More For You →</button>
+
+</section>
+
+
+<!-- PAGE 2: HER QUALITIES -->
+<section class="page" id="page2">
+
+  <div class="small">02 — THE LITTLE THINGS</div>
+
+  <h1>What Makes You Special 💗</h1>
+
+  <p>
+    It's the little things that make someone
+    unforgettable. And these are some things
+    I genuinely appreciate about you.
+  </p>
+
+  <div class="qualities">
+
+    <div class="quality">
+      <span>🌸</span>
+      **Your Kindness**
+      <br>
+      The warmth you bring into conversations
+      makes people feel comfortable.
+    </div>
+
+    <div class="quality">
+      <span>🥰</span>
+      **Your Smile**
+      <br>
+      There's something about your smile
+      that can make an ordinary moment brighter.
+    </div>
+
+    <div class="quality">
+      <span>🦋</span>
+      **Your Personality**
+      <br>
+      You're sweet, interesting and have
+      your own little way of making moments special.
+    </div>
+
+    <div class="quality">
+      <span>💌</span>
+      **Your Caring Side**
+      <br>
+      The way you care and show affection
+      is something worth appreciating.
+    </div>
+
+  </div>
+
+  <button onclick="nextPage()">A Wish For You →</button>
+
+</section>
+
+
+<!-- PAGE 3: NEW YEAR WISHES -->
+<section class="page" id="page3">
+
+  <div class="small">03 — A BRAND NEW CHAPTER</div>
+
+  <h1>Happy New Year 2027! 🎆</h1>
+
+  <div style="font-size:65px;margin:15px;">✨</div>
+
+  <p>
+    My dear Hana,
+
+    <br><br>
+
+    I hope this new year brings you closer
+    to everything your heart has been wishing for.
+
+    May you find happiness in little moments,
+    courage when life gets difficult,
+    success in everything you work for,
+    and peace even on your busiest days.
+
+    <br><br>
+
+    I hope you get countless reasons to smile,
+    beautiful memories to look back on,
+    and opportunities that make you proud
+    of yourself.
+
+    <br><br>
+
+    Don't be too hard on yourself.
+    Take care of your health, enjoy your journey,
+    and never stop believing in your dreams.
+
+    <br><br>
+
+    You deserve beautiful things.
+    And I genuinely hope life gives you plenty
+    of them.
+  </p>
+
+  <button onclick="nextPage()">One Last Little Thing 💌</button>
+
+</section>
+
+
+<!-- PAGE 4: SECRET LETTER -->
+<section class="page" id="page4">
+
+  <div class="small">A LITTLE LETTER FROM ME</div>
+
+  <div class="letter">
+
+    <h2>Dear Mi Amor, ❤️</h2>
+
+    <p>
+      I don't always know how to express
+      everything in words, but I'm genuinely
+      glad that our paths crossed.
+
+      <br><br>
+
+      It's funny how someone can become
+      a part of your everyday conversations
+      in such a short time.
+
+      <br><br>
+
+      I don't know what the future holds,
+      and maybe some things are better
+      left unspoken for now.
+
+      <br><br>
+
+      But I hope you always know that
+      your presence is appreciated,
+      your happiness matters,
+      and I'm glad to have you in my life.
+
+      <br><br>
+
+      Whatever this new year brings,
+      I hope it treats you gently.
+
+      <br><br>
+
+      Keep smiling, keep shining,
+      and please take good care of yourself.
+
+    </p>
+
+    <div class="signature">
+      With warm wishes,<br>
+      Your friend ❤️
+    </div>
+
+  </div>
+
+  <div class="final-heart">💗</div>
+
+  <p style="font-size:13px;color:#e9b9d0;">
+    Some people are simply nice to have in life.
+    You're one of them.
+  </p>
+
+  <button onclick="restart()">Read It Again ↻</button>
+
+</section>
+
+
+<!-- PAGE INDICATORS -->
+<div class="progress" id="progress">
+  <div class="dot active"></div>
+  <div class="dot"></div>
+  <div class="dot"></div>
+  <div class="dot"></div>
+  <div class="dot"></div>
+</div>
+
+
+<script>
+
+// Create background stars
+const stars = document.getElementById("stars");
+
+for(let i = 0; i < 65; i++) {
+  let star = document.createElement("div");
+  star.className = "star";
+  star.innerHTML = "✦";
+
+  star.style.left = Math.random() * 100 + "%";
+  star.style.top = Math.random() * 100 + "%";
+  star.style.fontSize = (8 + Math.random() * 12) + "px";
+  star.style.animationDelay = Math.random() * 3 + "s";
+
+  stars.appendChild(star);
+}
+
+
+// Envelope animation
+function openEnvelope() {
+  const envelope = document.getElementById("envelope");
+
+  envelope.classList.add("open");
+
+  setTimeout(() => {
+    document.getElementById("startBtn").hidden = false;
+  }, 600);
+}
+
+
+// Page navigation
+let currentPage = 0;
+const totalPages = 5;
+
+function showPage(number) {
+
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  document.getElementById("page" + number)
+    .classList.add("active");
+
+  document.querySelectorAll(".dot").forEach((dot, index) => {
+    dot.classList.toggle("active", index === number);
+  });
+
+  currentPage = number;
+
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function nextPage() {
+  if(currentPage < totalPages - 1) {
+    showPage(currentPage + 1);
+  }
+}
+
+function restart() {
+  document.getElementById("envelope").classList.remove("open");
+  document.getElementById("startBtn").hidden = true;
+  showPage(0);
+}
+
+</script>
+
+</body>
+</html>
